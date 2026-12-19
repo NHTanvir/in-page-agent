@@ -1,0 +1,56 @@
+{
+  "name": "in-page-agent",
+  "version": "0.1.0",
+  "description": "Add an AI agent to your web page that clicks, types and replays. No API key in the browser; a tiny relay holds it. Zero dependencies, under 15 KB gzip.",
+  "type": "module",
+  "license": "MIT",
+  "author": "NHTanvir",
+  "main": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/in-page-agent.global.js"
+    },
+    "./relay": {
+      "types": "./dist/types/relay/fetch.d.ts",
+      "import": "./dist/relay/fetch.js"
+    },
+    "./relay/node": {
+      "types": "./dist/types/relay/node.d.ts",
+      "import": "./dist/relay/node.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && tsc -p tsconfig.build.json && node scripts/size.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "happy-dom": "21.0.4",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "keywords": [
+    "ai-agent",
+    "web-agent",
+    "browser-automation",
+    "copilot",
+    "dom",
+    "llm",
+    "replay"
+  ]
+}
